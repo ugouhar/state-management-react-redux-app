@@ -1,8 +1,8 @@
-import { useDispatch } from "react-redux";
 import { increment } from "../slices/counterSlice";
+import { useAppDispatch } from "../hooks/reduxHooks";
 
 export const CounterControl = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const handleIncrement = () => {
     dispatch(increment());

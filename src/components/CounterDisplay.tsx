@@ -1,8 +1,7 @@
-import { useSelector } from "react-redux";
-import { State } from "../types/store";
+import { useAppSelector } from "../hooks/reduxHooks";
 
 export const CounterDisplay = () => {
-  const counter = useSelector((state: State) => state.counter.value);
+  const counter = useAppSelector((state) => state.counter.value);
 
   return <p>Count: {counter}</p>;
 };
