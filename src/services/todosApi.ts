@@ -11,9 +11,11 @@ export const todosApi = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: "https://jsonplaceholder.typicode.com",
   }),
+  tagTypes: ["Todo"],
   endpoints: (builder) => ({
     getTodos: builder.query<Todo[], void>({
       query: () => "/todos",
+      providesTags: ["Todo"],
     }),
 
     addTodo: builder.mutation<Todo[], Partial<Todo>>({
@@ -22,6 +24,7 @@ export const todosApi = createApi({
         method: "POST",
         body: newTodo,
       }),
+      invalidatesTags: ["Todo"],
     }),
   }),
 });
