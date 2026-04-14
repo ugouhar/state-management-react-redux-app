@@ -15,7 +15,15 @@ export const todosApi = createApi({
     getTodos: builder.query<Todo[], void>({
       query: () => "/todos",
     }),
+
+    addTodo: builder.mutation<Todo[], Partial<Todo>>({
+      query: (newTodo) => ({
+        url: "/todos",
+        method: "POST",
+        body: newTodo,
+      }),
+    }),
   }),
 });
 
-export const { useGetTodosQuery } = todosApi;
+export const { useGetTodosQuery, useAddTodoMutation } = todosApi;

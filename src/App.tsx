@@ -1,3 +1,4 @@
+import { AddTodo } from "./components/AddTodo";
 import { CounterControl } from "./components/CounterControl";
 import { CounterDisplay } from "./components/CounterDisplay";
 import { TodoList } from "./components/TodoList";
@@ -9,6 +10,7 @@ export default function App() {
       <CounterDisplay />
       <CounterControl />
       <TodoList />
+      <AddTodo />
     </div>
   );
 }
