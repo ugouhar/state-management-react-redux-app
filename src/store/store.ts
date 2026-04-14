@@ -1,12 +1,14 @@
 import { configureStore } from "@reduxjs/toolkit";
-import todosReducer from "../slices/todoSlice";
 import counterReducer from "../slices/counterSlice";
+import { todosApi } from "../services/todosApi";
 
 export const store = configureStore({
   reducer: {
-    todos: todosReducer,
     counter: counterReducer,
+    [todosApi.reducerPath]: todosApi.reducer,
   },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(todosApi.middleware),
 });
 
 export type RootState = ReturnType<typeof store.getState>;
