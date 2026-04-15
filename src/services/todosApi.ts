@@ -29,4 +29,5 @@ export const todosApi = createApi({
   }),
 });
 
-export const { useGetTodosQuery, useAddTodoMutation } = todosApi;
+export const { useGetTodosQuery, useLazyGetTodosQuery, useAddTodoMutation } =
+  todosApi;

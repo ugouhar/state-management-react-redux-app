@@ -1,15 +1,18 @@
 import { useState } from "react";
-import { useGetTodosQuery } from "../services/todosApi";
+import { useGetTodosQuery, useLazyGetTodosQuery } from "../services/todosApi";
 
 export const TodoList = () => {
-  const [shouldFetch, setShouldFetch] = useState(false);
+  // const [shouldFetch, setShouldFetch] = useState(false);
 
-  const { data, isError, isLoading } = useGetTodosQuery(undefined, {
-    skip: !shouldFetch,
-  });
+  const [fetchTodos, { data, isError, isLoading }] = useLazyGetTodosQuery();
+
+  // const { data, isError, isLoading } = useGetTodosQuery(undefined, {
+  //   skip: !shouldFetch,
+  // });
 
   const handleLoadTodos = () => {
-    setShouldFetch(true);
+    // setShouldFetch(true);
+    fetchTodos();
   };
 
   return (
