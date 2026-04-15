@@ -9,8 +9,10 @@ export default function App() {
       <h1>Redux connected</h1>
       <CounterDisplay />
       <CounterControl />
-      <TodoList />
-      <AddTodo />
+      <div>
+        <AddTodo />
+        <TodoList />
+      </div>
     </div>
   );
 }

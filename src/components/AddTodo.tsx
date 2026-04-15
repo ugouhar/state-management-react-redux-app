@@ -15,12 +15,12 @@ export const AddTodo = () => {
   };
 
   return (
-    <>
+    <div>
       <input value={title} onChange={handleOnChange} />
       <button onClick={handleAddTodo} disabled={isLoading}>
         Add
       </button>
       {isError && <p>Something went wrong.</p>}
-    </>
+    </div>
   );
 };
