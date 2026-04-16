@@ -1,4 +1,4 @@
-import { increment } from "../slices/counterSlice";
+import { decrement, increment } from "../slices/counterSlice";
 import { useAppDispatch } from "../hooks/reduxHooks";
 
 export const CounterControl = () => {
@@ -8,5 +8,14 @@ export const CounterControl = () => {
     dispatch(increment());
   };
 
-  return <button onClick={handleIncrement}>Increment</button>;
+  const handleDecrement = () => {
+    dispatch(decrement());
+  };
+
+  return (
+    <div>
+      <button onClick={handleIncrement}>Increment</button>
+      <button onClick={handleDecrement}>Decrement</button>
+    </div>
+  );
 };

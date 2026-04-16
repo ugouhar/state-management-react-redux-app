@@ -8,10 +8,15 @@ const counterSlice = createSlice({
     increment: (state) => {
       state.value++;
     },
+    decrement: (state) => {
+      if (state.value > 0) {
+        state.value--;
+      }
+    },
   },
 });
 
-export const { increment } = counterSlice.actions;
+export const { increment, decrement } = counterSlice.actions;
 export default counterSlice.reducer;
 
 export const selectCounterValue = (state: RootState) => state.counter.value;
